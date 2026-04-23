@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Trader's Academy Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#02040a;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;overflow:hidden;
+  background-image:radial-gradient(ellipse 70% 60% at 15% 15%,rgba(0,212,255,.04),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 85%,rgba(168,85,247,.04),transparent 70%)}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+@keyframes flk{0%,100%{opacity:1}93%{opacity:.4}97%{opacity:.85}}
+@keyframes su{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+body::after{content:'';position:fixed;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.3),transparent);animation:scan 9s linear infinite;pointer-events:none;opacity:.2}
+.card{width:420px;background:#0e1528;border:1px solid rgba(0,212,255,.2);border-radius:14px;overflow:hidden;box-shadow:0 0 80px rgba(0,212,255,.08);position:relative;z-index:10;animation:su .4s ease}
+.ct{padding:26px 26px 16px;text-align:center;border-bottom:1px solid rgba(0,212,255,.08);background:linear-gradient(180deg,rgba(0,212,255,.05),transparent)}
+.brand{font-family:'Orbitron',monospace;font-size:22px;font-weight:800;color:#00d4ff;letter-spacing:.2em;text-shadow:0 0 30px #00d4ff;animation:flk 7s infinite}
+.tag{font-size:8px;color:#3d5a78;letter-spacing:.2em;margin-top:3px;text-transform:uppercase}
+.sync-badge{margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2)}
+.sd{width:6px;height:6px;border-radius:50%;background:#00ff88;box-shadow:0 0 8px #00ff88}
+.st{font-family:'Orbitron',monospace;font-size:7px;color:#00ff88;font-weight:700;letter-spacing:.1em}
+.cb{padding:20px 24px}
+.ti{font-family:'Orbitron',monospace;font-size:10px;font-weight:600;color:#7a9cc0;letter-spacing:.12em;margin-bottom:14px}
+.err{margin-bottom:10px;padding:7px 11px;border-radius:5px;background:rgba(255,45,85,.1);border:1px solid rgba(255,45,85,.25);color:#ff2d55;font-size:11px;display:none}
+.grp{margin-bottom:12px}
+.lbl{font-family:'Orbitron',monospace;font-size:7px;font-weight:500;letter-spacing:.12em;color:#3d5a78;display:block;margin-bottom:4px;text-transform:uppercase}
+.inp{width:100%;background:#060a14;border:1px solid rgba(0,212,255,.08);border-radius:5px;color:#e8f4ff;padding:8px 11px;font-family:'Share Tech Mono',monospace;font-size:13px;outline:none;transition:border-color .2s}
+.inp::placeholder{color:#1e3248}
+.inp:focus{border-color:rgba(0,212,255,.3);box-shadow:0 0 0 2px rgba(0,212,255,.06)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{width:100%;padding:10px;border-radius:6px;border:none;cursor:pointer;margin-top:3px;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:.15em;background:linear-gradient(135deg,#00d4ff,rgba(0,212,255,.4));color:#02040a;transition:all .2s}
+.btn:hover{box-shadow:0 0 22px rgba(0,212,255,.25);transform:translateY(-1px)}
+.sw{text-align:center;margin-top:12px;font-size:11px;color:#3d5a78}
+.sw a{color:#00d4ff;cursor:pointer;text-decoration:none}
+.demo{margin-top:11px;padding:7px 11px;border-radius:4px;background:rgba(0,212,255,.03);border:1px solid rgba(0,212,255,.08);font-size:10px;color:#3d5a78;text-align:center}
+.demo strong{color:#00d4ff}
+.feat{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.fi{font-size:9px;color:#3d5a78;padding:4px 7px;border-radius:3px;background:rgba(0,255,136,.03);border:1px solid rgba(0,255,136,.08)}
+</style>
+</head>
+<body>
+<div class="card" id="lc">
+  <div class="ct">
+    <div class="brand">TRADER'S ACADEMY</div>
+    <div class="tag">Professional Live Trading Terminal · EGlobalTrade</div>
+    <div style="display:flex;gap:8px;margin-top:8px;justify-content:center"><div class="sync-badge"><span class="sd"></span><span class="st">MT5 LIVE FEED</span></div><div style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.2)"><span style="font-family:'Orbitron',monospace;font-size:7px;color:#a855f7;font-weight:700;letter-spacing:.08em">BINANCE CRYPTO</span></div></div>
+  </div>
+  <div class="cb">
+    <div class="ti">SIGN IN</div>
+    <div class="err" id="le"></div>
+    <div class="grp"><label class="lbl">Username or Email</label><input type="text" class="inp" id="lu" placeholder="username" autocomplete="username"/></div>
+    <div class="grp"><label class="lbl">Password</label><input type="password" class="inp" id="lp" placeholder="••••••••" autocomplete="current-password"/></div>
+    <button class="btn" onclick="doLogin()">ACCESS TERMINAL</button>
+    
+    <div class="feat">
+      <div class="fi">✅ MT5 live broker prices</div>
+      <div class="fi">✅ Binance crypto feed</div>
+      <div class="fi">✅ 24/7 position monitor</div>
+      <div class="fi">✅ SL/TP auto-execute</div>
+    </div>
+    <div class="sw">No account? <a onclick="showReg()">Register →</a></div>
+  </div>
+</div>
+<div class="card" id="rc" style="display:none">
+  <div class="ct"><div class="brand">TRADER'S ACADEMY</div><div class="tag">Create Account · Professional Trading Account</div></div>
+  <div class="cb">
+    <div class="ti">CREATE ACCOUNT</div>
+    <div class="err" id="re"></div>
+    <div class="r2">
+      <div class="grp"><label class="lbl">Username</label><input type="text" class="inp" id="ru" placeholder="trader_x"/></div>
+      <div class="grp"><label class="lbl">Full Name</label><input type="text" class="inp" id="rn" placeholder="John Doe"/></div>
+    </div>
+    <div class="grp"><label class="lbl">Email</label><input type="email" class="inp" id="re2" placeholder="you@example.com"/></div>
+    <div class="grp"><label class="lbl">Password (min 6)</label><input type="password" class="inp" id="rp" placeholder="••••••••"/></div>
+    <button class="btn" onclick="doReg()">LAUNCH TERMINAL</button>
+    <div class="sw">Have an account? <a onclick="showLogin()">Sign in →</a></div>
+  </div>
+</div>
+<script>
+function showReg(){document.getElementById('lc').style.display='none';document.getElementById('rc').style.display='block'}
+function showLogin(){document.getElementById('rc').style.display='none';document.getElementById('lc').style.display='block'}
+async function doLogin(){
+  const u=document.getElementById('lu').value.trim();const p=document.getElementById('lp').value;
+  const err=document.getElementById('le');err.style.display='none';
+  try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+    const d=await r.json();
+    if(d.error){err.textContent=d.error;err.style.display='block';}else location.href='/';
+  }catch(e){err.textContent='Connection error';err.style.display='block';}
+}
+async function doReg(){
+  const u=document.getElementById('ru').value.trim();const n=document.getElementById('rn').value.trim();
+  const e=document.getElementById('re2').value.trim();const p=document.getElementById('rp').value;
+  const err=document.getElementById('re');err.style.display='none';
+  try{const r=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,full_name:n,email:e,password:p})});
+    const d=await r.json();
+    if(d.error){err.textContent=d.error;err.style.display='block';}else location.href='/';
+  }catch(e){err.textContent='Connection error';err.style.display='block';}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(document.getElementById('rc').style.display==='block')doReg();else doLogin();}});
+</script>
+</body>
+</html>
